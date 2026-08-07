@@ -1,16 +1,54 @@
-# React + Vite
+# Task Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About
 
-Currently, two official plugins are available:
+A clean Task Tracker built with Next.js, React, and browser localStorage. Users can add tasks, toggle completion status, filter by task state, and keep data saved across refreshes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Add new tasks with title, description, and priority
+- Toggle tasks between pending and completed
+- Delete tasks
+- Filter tasks by All, Pending, or Completed
+- Task statistics update automatically
+- Tasks persist in browser localStorage
+- Responsive UI with reusable Next.js components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- Next.js
+- React
+- JavaScript
+- CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Run the development server:
+
+```bash
+npm run dev
+```
+
+3. Open http://localhost:3000 in your browser.
+
+## What I Learned
+
+- Next.js App Router and Client Components
+- React state management with `useState`
+- Rendering lists with `map()`
+- Filtering and updating arrays immutably
+- Conditional rendering for completed tasks
+- Persisting data with `localStorage`
+
+## Future Improvements
+
+- Add task editing
+- Add search and sorting
+- Add dark mode
+- Add due dates and categories
