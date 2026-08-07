@@ -1,16 +1,42 @@
-# React + Vite
+# Task Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About
 
-Currently, two official plugins are available:
+Taskly is a simple, focused task tracker built with Vite and React. It gives users a clear place to capture work, track progress, and keep a small queue moving.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Add tasks with a title, description, and priority
+- Mark tasks as completed or pending
+- Delete tasks
+- Filter by all, pending, or completed
+- View calculated task statistics
+- Persist tasks in browser `localStorage`
+- Responsive layout for desktop and mobile screens
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- Vite
+- React
+- JavaScript
+- CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. For a production check, run `npm run build`.
+
+## What I Learned
+
+This project practises React components, props, `useState`, event handling, conditional rendering, rendering arrays with `map()`, filtering with `filter()`, immutable state updates, and browser persistence with `JSON.stringify()` and `JSON.parse()`.
+
+## Future Improvements
+
+- Add task editing and due dates
+- Add search and sorting
+- Add optional categories
+- Add a confirmation step before deletion
