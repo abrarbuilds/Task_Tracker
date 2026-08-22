@@ -1,122 +1,137 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState, useEffect } from 'react';
+import Header from './components/Header';
+import TaskStats from './components/TaskStats';
+import FilterTabs from './components/FilterTabs';
+import TaskList from './components/TaskList';
+import TaskForm from './components/TaskForm';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [tasks, setTasks] = useState([]);
+  const [filter, setFilter] = useState('ALL');
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  
+  // Load tasks from localStorage on initial render
+  useEffect(() => {
+    const savedTasks = localStorage.getItem('taskTrackerTasks');
+    if (savedTasks) {
+      setTasks(JSON.parse(savedTasks));
+    } else {
+      // Add default mock data if empty
+      setTasks([
+        {
+          id: 'ID-001',
+          title: "Learn React Components",
+          description: "Complete the assignment on components and state.",
+          completed: false,
+          priority: "High",
+        },
+        {
+          id: 'ID-002',
+          title: "Explore Open Source Repositories",
+          description: "Find three repositories related to your domain.",
+          completed: true,
+          priority: "Medium",
+        },
+        {
+          id: 'ID-003',
+          title: "Set up localStorage persistence",
+          description: "Wire task state to browser storage so entries survive a refresh.",
+          completed: false,
+          priority: "Low",
+        }
+      ]);
+    }
+  }, []);
+
+  // Save tasks to localStorage whenever tasks change
+  useEffect(() => {
+    // skip saving if tasks is empty and it's just the initial mount before load
+    // but the previous effect handles initial load synchronously enough.
+    // To be safe and ensure we don't wipe out localStorage on first render cycle:
+    if (tasks.length > 0) {
+      localStorage.setItem('taskTrackerTasks', JSON.stringify(tasks));
+    } else {
+      // If tasks array is explicitly emptied by user, update localStorage too
+      localStorage.setItem('taskTrackerTasks', JSON.stringify([]));
+    }
+  }, [tasks]);
+
+  const addTask = (newTask) => {
+    setTasks([...tasks, newTask]);
+    setIsFormOpen(false);
+  };
+
+  const toggleTaskStatus = (id) => {
+    setTasks(tasks.map(task => 
+      task.id === id ? { ...task, completed: !task.completed } : task
+    ));
+  };
+
+  const deleteTask = (id) => {
+    setTasks(tasks.filter(task => task.id !== id));
+  };
+
+  // Derive stats
+  const totalTasks = tasks.length;
+  const completedTasks = tasks.filter(task => task.completed).length;
+  const pendingTasks = totalTasks - completedTasks;
+  const counts = { total: totalTasks, pending: pendingTasks, completed: completedTasks };
+
+  // Determine next ID number
+  const nextIdNumber = tasks.length > 0 
+    ? Math.max(...tasks.map(t => parseInt(t.id.split('-')[1]))) + 1 
+    : 1;
+
+  // Filter tasks for display
+  const filteredTasks = tasks.filter(task => {
+    if (filter === 'PENDING') return !task.completed;
+    if (filter === 'COMPLETED') return task.completed;
+    return true;
+  });
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-container">
+      <Header totalTasks={totalTasks} />
+      
+      <TaskStats 
+        total={totalTasks} 
+        pending={pendingTasks} 
+        completed={completedTasks} 
+      />
+      
+      <FilterTabs 
+        currentFilter={filter} 
+        setFilter={setFilter} 
+        counts={counts} 
+      />
+      
+      <TaskList 
+        tasks={filteredTasks} 
+        onToggleStatus={toggleTaskStatus} 
+        onDelete={deleteTask} 
+      />
+      
+      <button 
+        className="add-btn" 
+        onClick={() => setIsFormOpen(true)}
+      >
+        + NEW ENTRY
+      </button>
 
-      <div className="ticks"></div>
+      {isFormOpen && (
+        <TaskForm 
+          onAdd={addTask} 
+          onClose={() => setIsFormOpen(false)} 
+          nextIdNumber={nextIdNumber}
+        />
+      )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <div className="end-marker">
+        - END OF LOG -
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
