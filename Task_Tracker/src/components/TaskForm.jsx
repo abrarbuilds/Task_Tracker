@@ -1,23 +1,33 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-export default function TaskForm({ onAdd, onClose, nextIdNumber }) {
+export default function TaskForm({ onSubmit, onClose, initialData = null }) {
+  const isEdit = !!initialData;
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [priority, setPriority] = useState('Medium');
+
+  useEffect(() => {
+    if (initialData) {
+      setTitle(initialData.title);
+      setDescription(initialData.description);
+      setPriority(initialData.priority);
+    }
+  }, [initialData]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!title.trim() || !description.trim()) return;
 
-    const formattedId = `ID-${nextIdNumber.toString().padStart(3, '0')}`;
-    
-    onAdd({
-      id: formattedId,
-      title,
-      description,
-      priority,
-      completed: false
-    });
+    if (isEdit) {
+      onSubmit({
+        ...initialData,
+        title,
+        description,
+        priority
+      });
+    } else {
+      onSubmit({ title, description, priority });
+    }
     
     setTitle('');
     setDescription('');
@@ -27,7 +37,7 @@ export default function TaskForm({ onAdd, onClose, nextIdNumber }) {
   return (
     <div className="modal-overlay">
       <div className="modal-content">
-        <h2>New Task Entry</h2>
+        <h2>{isEdit ? 'Edit Task Entry' : 'New Task Entry'}</h2>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="title">Title</label>
@@ -74,7 +84,7 @@ export default function TaskForm({ onAdd, onClose, nextIdNumber }) {
               Cancel
             </button>
             <button type="submit" className="btn-submit">
-              Save Entry
+              {isEdit ? 'Update Task' : 'Save Entry'}
             </button>
           </div>
         </form>
@@ -82,4 +92,3 @@ export default function TaskForm({ onAdd, onClose, nextIdNumber }) {
     </div>
   );
 }
-

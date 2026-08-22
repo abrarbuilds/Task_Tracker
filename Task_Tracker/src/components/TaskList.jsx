@@ -1,6 +1,6 @@
 import TaskCard from './TaskCard';
 
-export default function TaskList({ tasks, onToggleStatus, onDelete }) {
+export default function TaskList({ tasks, onToggleStatus, onDelete, onEdit }) {
   if (tasks.length === 0) {
     return (
       <div className="empty-state">
@@ -16,10 +16,10 @@ export default function TaskList({ tasks, onToggleStatus, onDelete }) {
           key={task.id} 
           task={task} 
           onToggleStatus={onToggleStatus} 
-          onDelete={onDelete} 
+          onDelete={onDelete}
+          onEdit={onEdit}
         />
       ))}
     </div>
   );
 }
-
