@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import ConfirmDialog from './ConfirmDialog';
 
 export default function TaskCard({ task, onToggleStatus, onDelete, onEdit }) {
   const { id, title, description, priority, completed } = task;
   const [showConfirm, setShowConfirm] = useState(false);
-  const navigate = useNavigate();
 
-  const handleDelete = (e) => {
-    e.stopPropagation();
+  const handleDelete = () => {
     setShowConfirm(true);
   };
 
@@ -17,17 +15,9 @@ export default function TaskCard({ task, onToggleStatus, onDelete, onEdit }) {
     setShowConfirm(false);
   };
 
-  const handleCardClick = () => {
-    navigate(`/tasks/${id}`);
-  };
-
   return (
     <>
-      <div 
-        className={`task-card ${completed ? 'completed' : ''}`} 
-        onClick={handleCardClick}
-        style={{ cursor: 'pointer' }}
-      >
+      <div className={`task-card ${completed ? 'completed' : ''}`}>
         <div className={`status-stamp ${completed ? 'done' : 'pending'}`}>
           {completed ? 'DONE' : 'PENDING'}
         </div>
@@ -44,18 +34,10 @@ export default function TaskCard({ task, onToggleStatus, onDelete, onEdit }) {
         
         <div className="task-card-actions">
           <div style={{ display: 'flex', gap: '10px' }}>
-            <button 
-              className="action-btn" 
-              onClick={(e) => { e.stopPropagation(); navigate(`/tasks/${id}`); }} 
-              style={{ color: '#333' }}
-            >
+            <Link to={`/tasks/${id}`} className="action-btn" style={{ textDecoration: 'none', color: '#333' }}>
               👁 VIEW
-            </button>
-            <button 
-              className="action-btn" 
-              onClick={(e) => { e.stopPropagation(); onEdit(task); }} 
-              style={{ color: '#333' }}
-            >
+            </Link>
+            <button className="action-btn" onClick={() => onEdit(task)} style={{ color: '#333' }}>
               ✎ EDIT
             </button>
           </div>
@@ -63,7 +45,7 @@ export default function TaskCard({ task, onToggleStatus, onDelete, onEdit }) {
           <div style={{ display: 'flex', gap: '10px' }}>
             <button 
               className={`action-btn ${completed ? 'reopen' : 'done'}`}
-              onClick={(e) => { e.stopPropagation(); onToggleStatus(id); }}
+              onClick={() => onToggleStatus(id)}
             >
               {completed ? '⟲ REOPEN' : '✓ DONE'}
             </button>
